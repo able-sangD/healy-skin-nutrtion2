@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>어드밴스드 래디언스 크림 | 힐리 스킨케어</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .back-main {
+      display: block;
+      width: fit-content;
+      margin: 1rem auto 0;
+      background: none;
+      border: none;
+      color: #347c79;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.25s;
+    }
+    .back-main:hover {
+      color: #55a5a3;
+      transform: scale(1.05);
+    }
+
+    .product-detail {
+      max-width: 720px;
+      margin: auto;
+      padding: 1.5rem;
+      background: #f5faf9;
+      text-align: center;
+    }
+
+    .product-detail img {
+      width: 80%;
+      max-width: 380px;
+      border-radius: 14px;
+      margin: 1.2rem 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      color: #2e5f5d;
+      font-size: 1.6rem;
+      margin-bottom: 0.4rem;
+    }
+
+    p.subtitle {
+      color: #4da4a2;
+      font-size: 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .section {
+      margin-top: 2rem;
+      text-align: left;
+    }
+    .section h2 {
+      color: #347c79;
+      font-size: 1.1rem;
+      margin-bottom: 0.8rem;
+    }
+    .section p, .section li {
+      color: #4a4a4a;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    ul.benefit-list {
+      list-style: none;
+      padding: 0;
+    }
+    ul.benefit-list li {
+      margin: 0.6rem 0;
+    }
+
+    .price-line {
+      text-align: center;
+      font-weight: 700;
+      color: #2e5f5d;
+      font-size: 1.05rem;
+      margin-top: 1.8rem;
+    }
+
+    .qty-select {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+    .qty-select label {
+      color: #347c79;
+      font-weight: 600;
+    }
+    .qty-select input {
+      width: 70px;
+      text-align: center;
+      border-radius: 6px;
+      border: 1px solid #a8cfcf;
+      padding: 6px;
+    }
+
+    .buy-section {
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+
+    .buy-btn {
+      background: linear-gradient(135deg, #7fc7c5, #4da4a2);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.25s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .buy-btn:hover {
+      background: linear-gradient(135deg, #4da4a2, #347c79);
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      font-size: 0.85rem;
+      color: #777;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="sub-header">
+    <button class="back-main" onclick="location.href='bio.html'">⬅ 바이오 스킨으로</button>
+    <h1>어드밴스드 래디언스 크림</h1>
+    <p class="subtitle">촉촉한 윤기와 탄력을 더해주는 고보습 크림</p>
+  </header>
+
+  <main class="product-detail">
+    <img src="assets/img/skincare/bio/radiance_cream.png" alt="어드밴스드 래디언스 크림">
+
+    <div class="section">
+      <h2>✨ 주요 특징</h2>
+      <ul class="benefit-list">
+        <li><strong>윤기 있는 피부</strong> — 자연스러운 수분광과 부드러운 결 케어</li>
+        <li><strong>탄력 강화</strong> — 풍부한 미네랄로 피부 컨디션 개선</li>
+        <li><strong>시트러스 향</strong> — 기분 좋은 상쾌함으로 마무리</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>🌿 주요 성분</h2>
+      <ul class="benefit-list">
+        <li><strong>히알루론산</strong> — 피부에 수분을 공급하여 촉촉한 윤기 유지</li>
+        <li><strong>호호바 오일</strong> — 피부 유연성을 높이고 보호막 형성</li>
+        <li><strong>에티노신</strong> — 주름 개선 및 탄력 강화 효과</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>🧴 사용 방법</h2>
+      <p>스킨케어 마지막 단계에서 얼굴과 목에 부드럽게 펴 바른 후 가볍게 두드려 흡수시킵니다.<br>
+      아침·저녁 모두 사용 가능하며, 윤기 있고 탄력 있는 피부로 마무리해줍니다.</p>
+    </div>
+
+    <div class="price-line">💰 가격: ₩68,000</div>
+
+    <div class="qty-select">
+      <label for="qty">수량:</label>
+      <input type="number" id="qty" min="1" value="1">
+    </div>
+
+    <div class="buy-section">
+      <button class="buy-btn" onclick="addToCart()">🛒 주문서에 담기</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 힐리 스킨케어 & 뉴트리션 | 김영숙 · 포항<br>
+    Powered by Healy World Korea</p>
+  </footer>
+
+  <script>
+    /* -----------------------------------
+       🔥 WebView 완전호환 장바구니 (window.name)
+    ----------------------------------- */
+    function addToCart() {
+      const qty = parseInt(document.getElementById('qty').value);
+      const price = 68000;
+      const name = "어드밴스드 래디언스 크림";
+
+      let cart = [];
+
+      // 기존 cart 불러오기
+      try {
+        cart = JSON.parse(window.name || "[]");
+      } catch {
+        cart = [];
+      }
+
+      const existing = cart.find(item => item.name === name);
+
+      if (existing) {
+        existing.qty += qty;
+        existing.total = existing.qty * existing.price;
+      } else {
+        cart.push({ name, qty, price, total: qty * price });
+      }
+
+      // 저장
+      window.name = JSON.stringify(cart);
+
+      alert(`✅ ${name} ${qty}개가 주문서에 추가되었습니다.`);
+    }
+  </script>
+
+</body>
+</html>

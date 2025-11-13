@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Healy Skin & Nutrition</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/cart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+  <style>
+    /* 🔥 주문서 버튼 스타일 */
+    .summary-btns {
+      margin-top: 1.4rem;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .summary-btns button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 25px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.25s;
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    /* 초기화 버튼 – 오렌지 계열 */
+    .summary-btns button:nth-child(1) {
+      background: linear-gradient(135deg, #ffb07c, #ff8b4c);
+    }
+
+    /* 스크린샷 버튼 – 하늘색 계열 */
+    .summary-btns button:nth-child(2) {
+      background: linear-gradient(135deg, #7cc9ff, #4aaaff);
+    }
+
+    .main-header {
+      margin-bottom: 1rem;
+    }
+
+    .name-box {
+      width: 90%;
+      max-width: 480px;
+      margin: 1.5rem auto 0;
+      background: #fffefc;
+      border-radius: 14px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .name-box input {
+      width: 60%;
+      max-width: 240px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+
+    /* 주문서 박스 */
+    .summary-box {
+      display: none;
+      width: 90%;
+      max-width: 480px;
+      margin: 2rem auto;
+      background: #fffefc;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      padding: 1.2rem;
+      text-align: center;
+    }
+
+    #summaryTable {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    #summaryTable th,
+    #summaryTable td {
+      padding: 8px;
+      border-bottom: 1px solid #eee;
+      word-break: break-word;
+      text-align: center;
+    }
+
+    #summaryTable th:nth-child(1) { width: 40%; }
+    #summaryTable th:nth-child(2) { width: 15%; }
+    #summaryTable th:nth-child(3) { width: 20%; }
+    #summaryTable th:nth-child(4) { width: 25%; }
+  </style>
+</head>
+
+<body>
+
+  <header class="main-header">
+    <h1>힐리 스킨 & 뉴트리션</h1>
+    <p>자연과 주파수가 만나는 뷰티 & 웰빙 케어</p>
+  </header>
+
+  <main class="main-menu">
+    <a href="nutrition.html" class="menu-card">
+      <img src="assets/img/nutrition_main.png" alt="힐리 뉴트리션">
+      <h2>힐리 뉴트리션</h2>
+      <p>라이프 에센스 · 옴니 밸런스 360°</p>
+    </a>
+
+    <a href="skincare.html" class="menu-card">
+      <img src="assets/img/skincare_main.png" alt="힐리 스킨케어">
+      <h2>힐리 스킨케어</h2>
+      <p>바디 · 페이셜 · 클렌징 · 바이오 스킨</p>
+    </a>
+  </main>
+
+  <div class="name-box">
+    <label for="buyerName">이름:</label>
+    <input type="text" id="buyerName" placeholder="이름을 입력하세요">
+  </div>
+
+  <section id="summary" class="summary-box">
+    <h2>🧾 주문서</h2>
+    <div class="buyer-line" id="buyerInfo">주문자: </div>
+    <div class="date-line" id="todayDate">주문일: -</div>
+
+    <table id="summaryTable">
+      <thead>
+        <tr>
+          <th>제품명</th>
+          <th>수량</th>
+          <th>가격</th>
+          <th>합계</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div class="summary-total" id="summaryTotal"></div>
+
+    <div class="summary-btns">
+      <button onclick="clearSelections()">선택 초기화</button>
+      <button onclick="openScreenshot()">스크린샷 페이지</button>
+    </div>
+  </section>
+
+  <script>
+    /* ------------------------------
+       🔥 장바구니 (window.name)
+    ------------------------------ */
+    function getCartItems() {
+      try { return JSON.parse(window.name || "[]"); }
+      catch { return []; }
+    }
+
+    function saveCartItems(cart) {
+      window.name = JSON.stringify(cart);
+    }
+
+    function clearCart() {
+      window.name = "[]";
+    }
+
+    /* 날짜 */
+    function getToday() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+    }
+
+    /* 이름 입력 */
+    document.getElementById("buyerName").addEventListener("input", () => {
+      window.buyerName = document.getElementById("buyerName").value.trim();
+      document.getElementById("buyerInfo").textContent = `주문자: ${window.buyerName || ""}`;
+    });
+
+    /* 주문서 로딩 */
+    function loadSelections() {
+      const cart = getCartItems();
+      const tbody = document.querySelector("#summaryTable tbody");
+      const totalDisplay = document.getElementById("summaryTotal");
+      const summaryBox = document.getElementById("summary");
+
+      tbody.innerHTML = "";
+      let total = 0;
+
+      document.getElementById("todayDate").textContent = `작성일: ${getToday()}`;
+      document.getElementById("buyerInfo").textContent = `주문자: ${window.buyerName || ""}`;
+
+      if (cart.length === 0) {
+        summaryBox.style.display = "none";
+        return;
+      }
+
+      cart.forEach(item => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${item.name}</td>
+          <td>${item.qty}</td>
+          <td>₩${item.price.toLocaleString()}</td>
+          <td>₩${item.total.toLocaleString()}</td>
+        `;
+        tbody.appendChild(tr);
+        total += item.total;
+      });
+
+      totalDisplay.textContent = `총 합계: ₩${total.toLocaleString()}`;
+      summaryBox.style.display = "block";
+    }
+
+    /* 초기화 */
+    function clearSelections() {
+      clearCart();
+      loadSelections();
+    }
+
+    /* ------------------------------
+       🔥 스크린샷 페이지 생성 + 중앙 버튼
+    ------------------------------ */
+    function openScreenshot() {
+      const target = document.getElementById("summary");
+      const btnBox = document.querySelector(".summary-btns");
+
+      btnBox.style.display = "none";
+
+      setTimeout(() => {
+        html2canvas(target, { scale: 2 }).then(canvas => {
+          const imgURL = canvas.toDataURL("image/png");
+
+          const win = window.open("");
+          win.document.write(`
+            <html>
+              <head><title>주문서 스크린샷</title></head>
+              <body style="margin:0; text-align:center; background:#fafafa; font-family:sans-serif;">
+                <h3 style="padding:10px;">📸 스크린샷으로 저장하세요</h3>
+
+                <img src="${imgURL}" 
+                     style="width:95%; max-width:600px; margin:20px auto; display:block;" />
+
+                <div style="margin-top:25px; text-align:center;">
+                  <button onclick="location.href='index.html'"
+                    style="
+                      padding: 12px 28px;
+                      border:none;
+                      border-radius:25px;
+                      font-size:1rem;
+                      font-weight:600;
+                      background:#4aaaff;
+                      color:white;
+                      cursor:pointer;
+                      box-shadow:0 4px 10px rgba(0,0,0,0.18);
+                    ">
+                    ⬅ 뒤로가기 (메인으로)
+                  </button>
+                </div>
+
+              </body>
+            </html>
+          `);
+
+          btnBox.style.display = "flex";
+        });
+      }, 80);
+    }
+
+    window.onload = loadSelections;
+  </script>
+
+</body>
+</html>

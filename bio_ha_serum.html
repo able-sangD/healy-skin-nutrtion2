@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HA 앰플 세럼 | 힐리 스킨케어</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .back-main {
+      display: block;
+      width: fit-content;
+      margin: 1rem auto 0;
+      background: none;
+      border: none;
+      color: #347c79;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.25s;
+    }
+    .back-main:hover {
+      color: #55a5a3;
+      transform: scale(1.05);
+    }
+
+    .product-detail {
+      max-width: 720px;
+      margin: auto;
+      padding: 1.5rem;
+      background: #f5faf9;
+      text-align: center;
+    }
+
+    .product-detail img {
+      width: 80%;
+      max-width: 380px;
+      border-radius: 14px;
+      margin: 1.2rem 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      color: #2e5f5d;
+      font-size: 1.6rem;
+      margin-bottom: 0.4rem;
+    }
+
+    p.subtitle {
+      color: #4da4a2;
+      font-size: 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .section {
+      margin-top: 2rem;
+      text-align: left;
+    }
+    .section h2 {
+      color: #347c79;
+      font-size: 1.1rem;
+      margin-bottom: 0.8rem;
+    }
+    .section p, .section li {
+      color: #4a4a4a;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    ul.benefit-list {
+      list-style: none;
+      padding: 0;
+    }
+    ul.benefit-list li {
+      margin: 0.6rem 0;
+    }
+
+    .price-line {
+      text-align: center;
+      font-weight: 700;
+      color: #2e5f5d;
+      font-size: 1.05rem;
+      margin-top: 1.8rem;
+    }
+
+    .qty-select {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+    .qty-select label {
+      color: #347c79;
+      font-weight: 600;
+    }
+    .qty-select input {
+      width: 70px;
+      text-align: center;
+      border-radius: 6px;
+      border: 1px solid #a8cfcf;
+      padding: 6px;
+    }
+
+    .buy-section {
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+
+    .buy-btn {
+      background: linear-gradient(135deg, #7fc7c5, #4da4a2);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.25s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .buy-btn:hover {
+      background: linear-gradient(135deg, #4da4a2, #347c79);
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      font-size: 0.85rem;
+      color: #777;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="sub-header">
+    <button class="back-main" onclick="location.href='bio.html'">⬅ 바이오 스킨으로</button>
+    <h1>HA 앰플 세럼</h1>
+    <p class="subtitle">히알루론산의 보습 에너지로 탄탄하고 촉촉한 피부를 위한 앰플 세럼</p>
+  </header>
+
+  <main class="product-detail">
+    <img src="assets/img/skincare/bio/ha_serum.png" alt="HA 앰플 세럼">
+
+    <div class="section">
+      <h2>✨ 주요 특징</h2>
+      <ul class="benefit-list">
+        <li><strong>히알루론산 복합체</strong> — 피부 깊은 곳까지 수분 충전</li>
+        <li><strong>피부 장벽 강화</strong> — 촉촉하고 탄탄한 피부결 유지</li>
+        <li><strong>민감 피부 진정</strong> — 부드럽고 순한 수분 케어</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>🌿 주요 성분</h2>
+      <ul class="benefit-list">
+        <li><strong>하이드롤라이즈드 히알루로닉애씨드</strong> — 피부에 빠르게 흡수되어 장시간 촉촉함 유지</li>
+        <li><strong>소듐하이알루로네이트크로스폴리머</strong> — 피부 속 수분 보유력을 높여주는 고분자 히알루론산</li>
+        <li><strong>에티노신</strong> — 피부 탄력 개선 및 주름 완화에 도움</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>🧴 사용 방법</h2>
+      <p>세안 후 토너로 피부결을 정돈한 뒤, 스포이드로 적당량을 덜어 얼굴 전체에 부드럽게 흡수시켜줍니다.<br>
+      아침, 저녁으로 사용하면 피부에 수분 탄력을 부여합니다.</p>
+    </div>
+
+    <div class="price-line">💰 가격: ₩71,000</div>
+
+    <div class="qty-select">
+      <label for="qty">수량:</label>
+      <input type="number" id="qty" min="1" value="1">
+    </div>
+
+    <div class="buy-section">
+      <button class="buy-btn" onclick="addToCart()">🛒 주문서에 담기</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 힐리 스킨케어 & 뉴트리션 | 김영숙 · 포항<br>
+    Powered by Healy World Korea</p>
+  </footer>
+
+  <script>
+    /* -----------------------------------
+       🔥 WebView 완전호환 장바구니 (window.name)
+    ----------------------------------- */
+    function addToCart() {
+      const qty = parseInt(document.getElementById('qty').value);
+      const price = 71000;
+      const name = "HA 앰플 세럼";
+
+      let cart = [];
+
+      // 기존 cart 불러오기
+      try {
+        cart = JSON.parse(window.name || "[]");
+      } catch {
+        cart = [];
+      }
+
+      const existing = cart.find(item => item.name === name);
+
+      if (existing) {
+        existing.qty += qty;
+        existing.total = existing.qty * existing.price;
+      } else {
+        cart.push({ name, qty, price, total: qty * price });
+      }
+
+      // 저장
+      window.name = JSON.stringify(cart);
+
+      alert(`✅ ${name} ${qty}개가 주문서에 추가되었습니다.`);
+    }
+  </script>
+
+</body>
+</html>

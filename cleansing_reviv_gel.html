@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>페이스 워시 리바이빙 클렌징 젤 | 힐리 스킨케어</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .back-main {
+      display: block;
+      width: fit-content;
+      margin: 1rem auto 0;
+      background: none;
+      border: none;
+      color: #b65f4a;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.25s;
+    }
+    .back-main:hover {
+      color: #d18874;
+      transform: scale(1.05);
+    }
+
+    .product-detail {
+      max-width: 720px;
+      margin: auto;
+      padding: 1.5rem;
+      background: #faf9f8;
+      text-align: center;
+    }
+
+    .product-detail img {
+      width: 80%;
+      max-width: 380px;
+      border-radius: 14px;
+      margin: 1.2rem 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      color: #2e2e2e;
+      font-size: 1.6rem;
+      margin-bottom: 0.4rem;
+    }
+
+    p.subtitle {
+      color: #7a7a7a;
+      font-size: 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .section {
+      margin-top: 2rem;
+      text-align: left;
+    }
+    .section h2 {
+      color: #3c3c3c;
+      font-size: 1.1rem;
+      margin-bottom: 0.8rem;
+    }
+    .section p, .section li {
+      color: #555;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    ul.benefit-list {
+      list-style: none;
+      padding: 0;
+    }
+    ul.benefit-list li {
+      margin: 0.6rem 0;
+    }
+
+    .qty-select {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+    .qty-select label {
+      color: #3c3c3c;
+      font-weight: 600;
+    }
+    .qty-select input {
+      width: 70px;
+      text-align: center;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      padding: 6px;
+    }
+
+    .price-line {
+      text-align: center;
+      font-weight: 700;
+      color: #3c3c3c;
+      font-size: 1.05rem;
+      margin-top: 1.8rem;
+    }
+
+    .buy-section {
+      text-align: center;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #eee;
+    }
+
+    .buy-btn {
+      background: linear-gradient(135deg, #555, #2e2e2e);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .buy-btn:hover {
+      background: linear-gradient(135deg, #2e2e2e, #000);
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      font-size: 0.85rem;
+      color: #888;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="sub-header">
+    <button class="back-main" onclick="location.href='cleansing.html'">⬅ 클렌징으로</button>
+    <h1>페이스 워시 리바이빙 클렌징 젤</h1>
+    <p class="subtitle">순하고 촉촉한 젤 포뮬러로 피부 밸런스를 지켜주는 클렌징</p>
+  </header>
+
+  <main class="product-detail">
+    <img src="assets/img/skincare/cleansing/reviv_gel.png" alt="페이스 워시 리바이빙 클렌징 젤">
+
+    <div class="section">
+      <h2>✨ 주요 특징</h2>
+      <ul class="benefit-list">
+        <li><strong>순한 젤 세정</strong> — 피부 자극 없이 노폐물과 피지 제거</li>
+        <li><strong>촉촉한 마무리</strong> — 세안 후에도 당김 없이 수분감 유지</li>
+        <li><strong>맑은 피부결</strong> — 매일 사용하는 클렌저로 피부를 투명하게</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>🌿 주요 성분</h2>
+      <ul class="benefit-list">
+        <li><strong>알로에베라잎즙</strong> — 피부 진정과 수분 공급</li>
+        <li><strong>캐모마일 추출물</strong> — 자극 완화 및 피부 밸런스 유지</li>
+        <li><strong>글리세린</strong> — 촉촉한 보습감 부여</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>🧴 사용 방법</h2>
+      <p>얼굴을 적신 후 적당량을 손에 덜어 부드럽게 마사지하듯 세정하고<br>
+      미온수로 깨끗이 헹궈주세요. 아침, 저녁 세안용으로 모두 적합합니다.</p>
+    </div>
+
+    <div class="price-line">💰 가격: ₩28,000</div>
+
+    <div class="qty-select">
+      <label for="qty">수량:</label>
+      <input type="number" id="qty" min="1" value="1">
+    </div>
+
+    <div class="buy-section">
+      <button class="buy-btn" onclick="addToCart()">🛒 주문서에 담기</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 힐리 스킨케어 & 뉴트리션 | 김영숙 · 포항<br>
+    Powered by Healy World Korea</p>
+  </footer>
+
+  <script>
+    /* -----------------------------------
+       🔥 WebView 완전호환 장바구니 (window.name)
+    ----------------------------------- */
+    function addToCart() {
+      const qty = parseInt(document.getElementById('qty').value);
+      const price = 28000;
+      const name = "페이스 워시 리바이빙 클렌징 젤";
+
+      let cart = [];
+
+      // 기존 cart 불러오기
+      try {
+        cart = JSON.parse(window.name || "[]");
+      } catch {
+        cart = [];
+      }
+
+      const existing = cart.find(item => item.name === name);
+
+      if (existing) {
+        existing.qty += qty;
+        existing.total = existing.qty * existing.price;
+      } else {
+        cart.push({ name, qty, price, total: qty * price });
+      }
+
+      // 저장
+      window.name = JSON.stringify(cart);
+
+      alert(`✅ ${name} ${qty}개가 주문서에 추가되었습니다.`);
+    }
+  </script>
+
+</body>
+</html>
